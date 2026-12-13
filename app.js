@@ -69,7 +69,7 @@
   /* ---------- intro ---------- */
   const intro = $('#intro');
   const introSplit = $$('.intro-title .split').map(el => new SplitText(el, { type: 'chars' }));
-  if (!reduce) {
+  if (!reduce && !window.earlyPlay) {
     gsap.timeline({ defaults: { ease } })
       .from('.intro-icon', { y: -40, opacity: 0, rotate: -20, duration: 1.2 })
       .from(introSplit.flatMap(s => s.chars), { yPercent: 110, rotateX: -80, opacity: 0, stagger: 0.035, duration: 1.1 }, '-=.8')
@@ -476,6 +476,7 @@
   // finale dust too
   /* ---------- refresh after assets ---------- */
   ScrollTrigger.sort(); ScrollTrigger.refresh();
+  if (window.earlyPlay) start(); // play was pressed before the page finished loading
   document.fonts.ready.then(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
