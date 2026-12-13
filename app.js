@@ -73,7 +73,7 @@
     gsap.timeline({ defaults: { ease } })
       .from('.intro-icon', { y: -40, opacity: 0, rotate: -20, duration: 1.2 })
       .from(introSplit.flatMap(s => s.chars), { yPercent: 110, rotateX: -80, opacity: 0, stagger: 0.035, duration: 1.1 }, '-=.8')
-      .from(['.intro-sub', '.intro-ar'], { y: 20, opacity: 0, stagger: 0.12, duration: 1 }, '-=.7')
+      .from(['.intro-ar'], { y: 20, opacity: 0, stagger: 0.12, duration: 1 }, '-=.7')
       .from('.intro-tape', { y: 80, opacity: 0, rotate: 8, duration: 1.3 }, '-=.8')
       .from('.play-btn', { scale: 0, opacity: 0, duration: 0.9, ease: 'back.out(2)' }, '-=.6');
   }
@@ -92,7 +92,7 @@
     if (reduce) { tl.to(intro, { opacity: 0, duration: 0.3 }); return; }
     sfx.init(); sfx.clunk(); sfx.whirr(2.2);
     tl.to('.intro-tape', { x: 30, rotate: 0, duration: 0.25, yoyo: true, repeat: 1, ease: 'sine.inOut' })
-      .to(['.intro-title', '.intro-sub', '.intro-ar', '.intro-icon'], { y: -40, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'power3.in' }, 0.2)
+      .to(['.intro-title', '.intro-ar', '.intro-icon'], { y: -40, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'power3.in' }, 0.2)
       .to('.intro-tape', { scale: 1.25, y: -40, duration: 0.7, ease: 'power2.inOut' }, 0.3)
       .add(() => { tl.pause(); lattice(() => { tl.resume(); }); }, 0.9);
   };
@@ -146,7 +146,7 @@
     gsap.set('[data-reveal]', { opacity: 0, y: 46 });
     ScrollTrigger.batch('[data-reveal]', {
       start: 'top 90%',
-      onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease, stagger: 0.09, overwrite: true })
+      onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease, stagger: { amount: Math.min(0.6, b.length * 0.09) }, overwrite: 'auto' })
     });
     // windows rise like opening shutters
     $$('.person .win, .diwan .win').forEach(w => gsap.from(w, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: w, start: 'top 88%' } }));
@@ -203,6 +203,7 @@
       if (!reduce) gsap.fromTo([nowT, nowA], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease });
     };
     setStep(0);
+    gsap.set(['#alidade', '#rete'], { svgOrigin: '210 262' });
     const mm = gsap.matchMedia();
     mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
       const st = ScrollTrigger.create({
@@ -237,19 +238,19 @@
   /* ---------- work plan line ---------- */
   if (!reduce) {
     gsap.from('.wp-line path', { drawSVG: '0%', ease: 'none', scrollTrigger: { trigger: '.workplan', start: 'top 70%', end: 'bottom 60%', scrub: true } });
-    $$('.wp-node svg').forEach(s => gsap.from(s, { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: s, start: 'top 75%' } }));
+    gsap.to('.wp-hub', { rotate: 720, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.workplan', start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('.wp-node > svg').forEach(s => gsap.from(s, { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: s, start: 'top 75%' } }));
   }
 
   /* ---------- finale ---------- */
   const fin = new SplitText('.fin-title', { type: 'chars' });
   if (!reduce) {
     gsap.timeline({ scrollTrigger: { trigger: '.finale', start: 'top 60%' }, defaults: { ease } })
-      .from('.fin-art', { clipPath: 'inset(50% 50% 50% 50%)', duration: 1.4, ease: 'expo.inOut' })
+      .from('.fin-ink', { y: -60, rotate: -14, opacity: 0, duration: 1.1 })
+      .fromTo('.bayt, .poet', { clipPath: 'inset(-40% 0 -40% 100%)' }, { clipPath: 'inset(-40% -4% -40% -4%)', duration: 1.5, stagger: 0.55, ease: 'power1.inOut' }, '-=.5')
       .from('.fin-logo', { y: 40, opacity: 0, duration: 1 }, '-=.6')
       .from(fin.chars, { yPercent: 120, opacity: 0, stagger: 0.05, duration: 1 }, '-=.6')
       .from('.fin-ar', { opacity: 0, scale: 1.3, filter: 'blur(10px)', duration: 1.2 }, '-=.7')
-      .from('.fin-seal', { scale: 2.6, opacity: 0, rotate: -40, duration: 0.55, ease: 'power4.in', onComplete: () => sfx.stamp() }, '-=.3')
-      .to('.finale', { x: 4, duration: 0.05, repeat: 5, yoyo: true, ease: 'none' })
       .from('.replay', { opacity: 0, y: 20, duration: 0.8 });
   }
   $('#replay').addEventListener('click', () => { sfx.whirr(1.6); jumpTo($('#cover')); });
@@ -266,7 +267,7 @@
     if (i === active && trk.dataset.init) return;
     trk.dataset.init = 1; active = i;
     const s = sections[i];
-    trk.textContent = String(+s.dataset.track).padStart(2, '0') + ' / 20';
+    const n = +s.dataset.track; trk.textContent = n ? `Tape ${Math.ceil(n / 2)} · Side ${n % 2 ? 'A' : 'B'}` : 'JSYP 2027';
     trkName.textContent = s.dataset.name;
     if (!reduce) gsap.fromTo(trk, { opacity: 0.2 }, { opacity: 1, duration: 0.4 });
   };
@@ -371,31 +372,37 @@
 
   // gold dust in dark sections
   if (!reduce) $$('canvas.dust').forEach(cv => {
-    const ctx = cv.getContext('2d'); let w, h, parts = [], on = false;
-    const size = () => { const r = cv.getBoundingClientRect(); w = cv.width = r.width * devicePixelRatio; h = cv.height = r.height * devicePixelRatio; };
-    const seed = () => { parts = Array.from({ length: 70 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + 0.4) * devicePixelRatio, v: Math.random() * 0.25 + 0.05, a: Math.random() * 0.5 + 0.15, p: Math.random() * 6 })); };
+    // canvas memory is capped and released off screen: full-height canvases at 3x crashed Safari on iPhone
+    const ctx = cv.getContext('2d'), cap = fine ? 1.6e6 : 3.5e5; let w, h, k = 1, parts = [], on = false;
+    const size = () => { const r = cv.getBoundingClientRect(); k = Math.min(devicePixelRatio, Math.sqrt(cap / Math.max(1, r.width * r.height))); w = cv.width = Math.round(r.width * k); h = cv.height = Math.round(r.height * k); };
+    const seed = () => { parts = Array.from({ length: fine ? 70 : 34 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + 0.5) * Math.max(k, 0.6), v: Math.random() * 0.25 + 0.05, a: Math.random() * 0.5 + 0.15, p: Math.random() * 6 })); };
     const draw = () => {
       if (!on) return;
       ctx.clearRect(0, 0, w, h);
       parts.forEach(p => {
-        p.y -= p.v * devicePixelRatio; p.p += 0.02; if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+        p.y -= p.v * k; p.p += 0.02; if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
         ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(p.p)); ctx.fillStyle = '#E0A05A';
         ctx.beginPath(); ctx.arc(p.x + Math.sin(p.p) * 6, p.y, p.r, 0, 6.283); ctx.fill();
       });
       requestAnimationFrame(draw);
     };
-    size(); seed(); addEventListener('resize', () => { size(); seed(); });
-    ScrollTrigger.create({ trigger: cv.parentElement, start: 'top bottom', end: 'bottom top', onToggle: s => { on = s.isActive; if (on) draw(); } });
+    cv.width = cv.height = 1;
+    ScrollTrigger.create({ trigger: cv.parentElement, start: 'top bottom', end: 'bottom top', onToggle: s => {
+      if (s.isActive === on) return; on = s.isActive;
+      if (on) { size(); seed(); draw(); } else { cv.width = cv.height = 1; }
+    } });
   });
 
   // mashrabiya shutters open
   $$('.win').forEach(w => {
     const l = w.querySelector('.door.l'), r = w.querySelector('.door.r');
     if (!l) return;
-    if (reduce) { gsap.set([l, r], { scaleX: 0.06 }); return; }
-    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 72%' }, delay: 0.45 })
-      .to(l, { scaleX: 0.06, skewY: -4, duration: 1.4, ease: 'power3.inOut' })
-      .to(r, { scaleX: 0.06, skewY: 4, duration: 1.4, ease: 'power3.inOut' }, '<');
+    const doors = w.querySelector('.doors');
+    if (reduce) { doors.remove(); return; }
+    // the leaves fold right into the jambs and are then taken away: nothing stays over the portrait
+    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 78%' }, delay: 0.45, onComplete: () => doors.remove() })
+      .to(l, { scaleX: 0, skewY: -4, duration: 1.4, ease: 'power3.inOut' })
+      .to(r, { scaleX: 0, skewY: 4, duration: 1.4, ease: 'power3.inOut' }, '<');
   });
 
   // gazette: unfold the front page, then turn to the last page
@@ -404,18 +411,13 @@
     const f2 = $('.gz-fold.f2'), f3 = $('.gz-fold.f3');
     gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.set([f2, f3], { rotateX: -178, '--shade': 1 });
-      let turned = false;
       const fit = () => gsap.set('.gz-fit', { scale: Math.min(1, (innerHeight * 0.84) / gz.offsetHeight), transformOrigin: '50% 50%' });
       fit(); ScrollTrigger.addEventListener('refreshInit', fit);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.gz-stage', start: 'top top', end: '+=2600', pin: true, scrub: 0.8,
-        onUpdate: st => { const t = st.progress > 0.72; if (t !== turned) { turned = t; sfx.paper(); } } } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.gz-stage', start: 'top top', end: '+=1700', pin: true, scrub: 0.8, onEnter: () => sfx.paper() } })
         .to('.gz-hint', { opacity: 0, duration: 0.05 })
         .to(f2, { rotateX: 0, '--shade': 0, duration: 0.3, ease: 'power2.inOut' })
         .to(f3, { rotateX: 0, '--shade': 0, duration: 0.3, ease: 'power2.inOut' })
         .to({}, { duration: 0.12 })
-        .to(gz, { rotateY: 180, duration: 0.4, ease: 'power2.inOut' })
-        .to(gz, { y: -30, scale: 0.94, duration: 0.2, ease: 'sine.out' }, '<')
-        .to(gz, { y: 0, scale: 1, duration: 0.2, ease: 'sine.in' }, '>-.02')
         .to({}, { duration: 0.15 });
       return () => { if (tl.scrollTrigger) tl.scrollTrigger.kill(); gsap.set([f2, f3, gz], { clearProps: 'all' }); };
     });
@@ -428,14 +430,9 @@
     gsap.from('.tablet.right', { xPercent: 30, rotateY: -50, opacity: 0, transformPerspective: 1200, duration: 1.6, ease, scrollTrigger: { trigger: '.tablets', start: 'top 80%' } });
     gsap.from('.tab-arch svg', { rotate: -360, scale: 0, duration: 1.8, ease: 'back.out(1.4)', stagger: 0.2, scrollTrigger: { trigger: '.tablets', start: 'top 75%' } });
 
-    // medallions spin up
-    $$('.medal').forEach((m, i) => gsap.from(m, { rotate: -140, scale: 0.4, opacity: 0, duration: 1.6, delay: i * 0.15, ease: 'back.out(1.3)', scrollTrigger: { trigger: '.medals', start: 'top 82%' } }));
-    gsap.from('.award-seal', { y: -80, rotate: -90, opacity: 0, duration: 1, stagger: 0.12, ease: 'bounce.out', scrollTrigger: { trigger: '.awards', start: 'top 85%' } });
-
     // split-flap departure board
     const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    const board = $('.board');
-    if (board) ScrollTrigger.create({ trigger: board, start: 'top 80%', once: true, onEnter: () => {
+    $$('.board').forEach(board => ScrollTrigger.create({ trigger: board, start: 'top 80%', once: true, onEnter: () => {
       $$('.flap-in', board).forEach((el, i) => {
         const final = el.textContent; if (final.trim() === '') return;
         const tl = gsap.timeline({ delay: i * 0.045 });
@@ -443,40 +440,37 @@
           tl.fromTo(el, { rotateX: -90 }, { rotateX: 0, duration: 0.07, ease: 'none', onStart: () => { el.textContent = k === 6 ? final : glyphs[(Math.random() * glyphs.length) | 0]; if (k === 6) sfx.click(0.06); } });
         }
       });
-    } });
+    } }));
     $$('.flap-in').forEach(el => { el.dataset.f = el.textContent; });
     $$('.frame .shine').forEach((sh, i) => gsap.fromTo(sh, { left: '-60%' }, { left: '160%', duration: 1.4, delay: 0.3 + i * 0.12, ease: 'power2.inOut', scrollTrigger: { trigger: sh.parentElement, start: 'top 85%' } }));
 
     // tickets print out of the slot
     $$('.ticket').forEach((t, i) => gsap.from(t, { xPercent: -105, duration: 1.3, ease: 'power4.out', delay: i * 0.08, scrollTrigger: { trigger: t, start: 'top 88%' } }));
 
-    // podium rises 3rd → 2nd → 1st, medals drop on top
-    const pods = ['.podium.p3', '.podium.p2', '.podium.p1'];
-    const ptl = gsap.timeline({ scrollTrigger: { trigger: '.podiums', start: 'top 75%' } });
-    pods.forEach((p, i) => ptl.from(p + ' .pod-col', { scaleY: 0, duration: 1.1, ease: 'expo.out' }, i * 0.25)
-      .from(p + ' .pod-medal', { y: -160, rotate: -180, opacity: 0, duration: 0.9, ease: 'bounce.out' }, i * 0.25 + 0.5));
-
     // the balance (mizan): expenses first look heavier, then income wins
     if ($('#beam')) {
       gsap.timeline({ scrollTrigger: { trigger: '.mizan-wrap', start: 'top 85%', end: 'center 45%', scrub: 1 } })
-        .fromTo('#beam', { rotate: -9 }, { rotate: 4, ease: 'power2.inOut' })
-        .fromTo(['#panL', '#panR'], { rotate: 9 }, { rotate: -4, ease: 'power2.inOut' }, 0);
-    }
-
-    // flight path Region 8 → Jordan
-    if ($('#flightPath')) {
-      gsap.registerPlugin(MotionPathPlugin);
-      const ftl = gsap.timeline({ scrollTrigger: { trigger: '.flight', start: 'top 85%', end: 'bottom 40%', scrub: 1 } });
-      ftl.from('#flightPath', { drawSVG: '0%', ease: 'none' })
-         .to('#flyer', { motionPath: { path: '#flightPath', align: '#flightPath', alignOrigin: [0.5, 0.5], autoRotate: true }, ease: 'none' }, 0);
+        .fromTo('#beam', { rotate: -9, svgOrigin: '300 74' }, { rotate: 5, svgOrigin: '300 74', ease: 'power2.inOut' })
+        .fromTo('#panL', { rotate: 9, svgOrigin: '92 74' }, { rotate: -5, svgOrigin: '92 74', ease: 'power2.inOut' }, 0)
+        .fromTo('#panR', { rotate: 9, svgOrigin: '508 74' }, { rotate: -5, svgOrigin: '508 74', ease: 'power2.inOut' }, 0);
     }
 
     // colour chips flip like cards
     gsap.from('.sw', { rotateY: 90, transformPerspective: 800, opacity: 0, duration: 1, stagger: 0.06, ease, scrollTrigger: { trigger: '.swatches', start: 'top 85%' } });
     gsap.from('.logo-box img', { scale: 0.6, rotate: -8, opacity: 0, duration: 1.4, stagger: 0.2, ease: 'elastic.out(1,.6)', scrollTrigger: { trigger: '.logos', start: 'top 80%' } });
 
-    // goals: numbers fly in
-    gsap.from('.goal', { x: i => (i % 2 ? 80 : -80), duration: 1.3, stagger: 0.12, ease, scrollTrigger: { trigger: '#goals .grid', start: 'top 85%' } });
+    // clippings are dropped onto the page
+    $$('.clip-w').forEach((c, i) => gsap.from(c, { y: -120, rotate: i % 2 ? 16 : -16, scale: 1.18, opacity: 0, duration: 1, delay: (i % 2) * 0.14, ease: 'power4.out', scrollTrigger: { trigger: c, start: 'top 90%' } }));
+
+    // newspaper pages swing down like a paper being opened
+    $$('.np').forEach(n => {
+      gsap.from(n, { rotateX: -38, y: 90, transformPerspective: 1600, transformOrigin: '50% 0%', opacity: 0, duration: 1.5, ease, scrollTrigger: { trigger: n, start: 'top 88%' } });
+      const hl = n.querySelector('.np-hl'); if (hl) gsap.from(new SplitText(hl, { type: 'words' }).words, { yPercent: 60, opacity: 0, stagger: 0.07, duration: 0.9, ease, delay: 0.35, scrollTrigger: { trigger: n, start: 'top 80%' } });
+      const e = n.querySelector('.np-eng'); if (e) gsap.fromTo(e, { objectPosition: '50% 30%' }, { objectPosition: '50% 75%', ease: 'none', scrollTrigger: { trigger: e, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    gsap.from('.crn.l', { x: -60, y: -60, opacity: 0, duration: 1.4, ease, scrollTrigger: { trigger: '.toc-head', start: 'top 85%' } });
+    $$('.orns').forEach(o => gsap.from(o.children, { y: 60, opacity: 0, rotate: -8, stagger: 0.12, duration: 1.1, ease: 'back.out(1.5)', scrollTrigger: { trigger: o, start: 'top 90%' } }));
+    $$('.tab-obj').forEach(o => gsap.from(o, { scale: 0.5, opacity: 0, rotate: -25, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: o, start: 'top 92%' } }));
   }
 
   // finale dust too
