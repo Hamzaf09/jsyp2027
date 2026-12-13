@@ -1,11 +1,11 @@
-@font-face{font-family:'PPEd';src:url('assets/fonts/PPEditorial-Ultrabold.otf');font-weight:800;font-display:swap}
-@font-face{font-family:'InterV';src:url('assets/fonts/Inter.ttf');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Mono';src:url('assets/fonts/Manrope.ttf');font-weight:100 900;font-display:swap}
-@font-face{font-family:'DiwaniL';src:url('assets/fonts/DiwaniLetter.ttf');font-display:swap}
-@font-face{font-family:'ThmSerif';src:url('assets/fonts/ThmSerif-Black.otf');font-weight:100 900;font-display:swap}
+@font-face{font-family:'PPEd';src:url('assets/fonts/PPEditorial-Ultrabold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'InterV';src:url('assets/fonts/Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Mono';src:url('assets/fonts/Manrope.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'DiwaniL';src:url('assets/fonts/DiwaniLetter.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'ThmSerif';src:url('assets/fonts/ThmSerif-Black.woff2') format('woff2');font-weight:100 900;font-display:swap}
 /* Arabic glyphs in any family fall to Diwani (digits stay in their own font) */
-@font-face{font-family:'InterV';src:url('assets/fonts/DiwaniLetter.ttf');unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:'Mono';src:url('assets/fonts/DiwaniLetter.ttf');unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'InterV';src:url('assets/fonts/DiwaniLetter.woff2') format('woff2');unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mono';src:url('assets/fonts/DiwaniLetter.woff2') format('woff2');unicode-range:U+0600-065F,U+066A-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 
 :root{
   --burg:#721319;--burg-dk:#55070F;--burg-xdk:#3D0509;--kraft:#E0A05A;--kraft-dk:#C48B50;--parch:#EBC98F;--parch-lt:#F6E6C4;
@@ -527,9 +527,9 @@ body.has-cursor #cursor{opacity:1}
 }
 
 /* ===================== v5: team feedback ===================== */
-@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Regular.ttf');font-weight:400;font-display:swap}
-@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Bold.ttf');font-weight:700;font-display:swap}
-@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Italic.ttf');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'OldStd';src:url('assets/fonts/OldStandard-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 .tside{display:inline-flex;align-items:center;gap:10px;font-family:'PPEd';font-weight:800;font-size:clamp(19px,1.7vw,24px);line-height:1;color:var(--burg-dk)}
 .tside em{font-style:normal;color:#8F3A12}
 .dark .sec-head .tside{color:var(--cream)}.dark .sec-head .tside em{color:var(--kraft)}
