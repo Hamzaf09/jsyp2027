@@ -201,6 +201,7 @@
       if (i === cur) return; cur = i;
       segs.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('dim', k !== i); });
       items.forEach((it, k) => it.classList.toggle('on', k === i));
+      if (!reduce) gsap.to('#alidade', { rotate: mids[i], svgOrigin: '210 262', duration: 0.7, overwrite: true, ease: 'back.out(1.4)' }); else gsap.set('#alidade', { rotate: mids[i], svgOrigin: '210 262' });
       const it = items[i];
       nowT.textContent = it.querySelector('.ag-t').textContent;
       nowA.textContent = it.querySelector('b').textContent;
@@ -215,7 +216,6 @@
         onUpdate: self => {
           const p = self.progress, i = Math.min(9, Math.floor(p * 10));
           setStep(i);
-          gsap.to('#alidade', { rotate: mids[0] + (mids[9] - mids[0]) * p, duration: 0.4, overwrite: true, ease: 'power2.out' });
           gsap.set('#rete', { rotate: -p * 140 });
         }
       });
@@ -225,9 +225,8 @@
     mm.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
       items.forEach((it, k) => ScrollTrigger.create({ trigger: it, start: 'top 60%', end: 'bottom 60%', onToggle: s => s.isActive && setStep(k) }));
       const rot = { r: mids[0] };
-      ScrollTrigger.create({ trigger: ag, start: 'top 70%', end: 'bottom 30%', onUpdate: s => gsap.set('#alidade', { rotate: mids[0] + (mids[9] - mids[0]) * s.progress }) });
     });
-    items.forEach((it, k) => it.addEventListener('mouseenter', () => { setStep(k); gsap.to('#alidade', { rotate: mids[k], duration: 0.8, ease }); }));
+    items.forEach((it, k) => it.addEventListener('mouseenter', () => setStep(k)));
   }
 
   /* ---------- activities: horizontal ---------- */
@@ -239,9 +238,16 @@
     return () => tw.scrollTrigger && tw.scrollTrigger.kill();
   });
 
-  /* ---------- work plan line ---------- */
+  /* ---------- work plan line: runs exactly from the first reel to the last ---------- */
+  const fitLine = () => $$('.workplan').forEach(w => {
+    const ln = w.querySelector('.wp-line'), n = w.querySelectorAll('.wp-node > svg'); if (!ln || n.length < 2) return;
+    const b = w.getBoundingClientRect(), f = n[0].getBoundingClientRect(), l = n[n.length - 1].getBoundingClientRect();
+    ln.style.top = (f.top + f.height / 2 - b.top) + 'px'; ln.style.height = (l.top + l.height / 2 - f.top - f.height / 2) + 'px';
+    ln.style.left = (f.left + f.width / 2 - b.left - ln.getBoundingClientRect().width / 2) + 'px';
+  });
+  fitLine(); addEventListener('resize', fitLine); document.fonts && document.fonts.ready.then(fitLine); addEventListener('load', fitLine); ScrollTrigger.addEventListener('refreshInit', fitLine);
   if (!reduce) {
-    gsap.from('.wp-line path', { drawSVG: '0%', ease: 'none', scrollTrigger: { trigger: '.workplan', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    gsap.from('.wp-line path', { drawSVG: '0%', ease: 'none', scrollTrigger: { trigger: '.workplan', start: 'top 70%', end: 'bottom 80%', scrub: true } });
     gsap.to('.wp-hub', { rotate: 720, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.workplan', start: 'top bottom', end: 'bottom top', scrub: true } });
     $$('.wp-node > svg').forEach(s => gsap.from(s, { scale: 0, rotate: -180, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: s, start: 'top 75%' } }));
   }
