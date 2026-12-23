@@ -786,3 +786,31 @@ body.has-cursor #cursor{opacity:1}
 .follow{color:#8F3A12}#orientation .scrub-words.end{font-size:clamp(23px,2.7vw,39px)}#orientation .follow{font-size:clamp(23px,2.7vw,39px);margin-top:14px}
 .clips .clip h3{font-size:clamp(21px,2vw,28px)}.clips .pin{top:-54px}
 @media (min-width:901px){.gz-mast b{font-size:46px}.gz-head{font-size:min(3.1vw,43px);margin-top:14px}.gz-cols{font-size:22px;line-height:1.36}.gz-deck{font-size:22px;max-width:1000px}.gz-fold{padding-top:22px;padding-bottom:22px}.gz-row img{height:110px}}
+
+/* 15 Dec: team notes. Verses set like a printed diwan: half lines share both edges; sponsors as a sheet of stamps */
+.abyat{display:grid;grid-template-columns:1fr auto 1fr;width:max-content;max-width:100%;margin:0 auto;column-gap:clamp(8px,1.6vw,22px);align-items:center}.abyat .bayt{display:contents}.abyat .bayt span{text-align:justify!important;text-align-last:justify}
+.sps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1080px;margin:0 auto}.sps+.sps{margin-top:38px}
+.sp{width:calc((100% - 56px)/5);aspect-ratio:124/95;display:grid;place-items:center;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 248 190%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23FBF1D8%22 d=%22M0,0 l3.34,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l6.68,0.00 a6.2,6.2 0 0 0 12.40,0.00 l3.34,0.00 l0.00,3.30 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,6.60 a6.2,6.2 0 0 0 0.00,12.40 l0.00,3.30 l-3.34,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-6.68,0.00 a6.2,6.2 0 0 0 -12.40,0.00 l-3.34,0.00 l0.00,-3.30 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-6.60 a6.2,6.2 0 0 0 0.00,-12.40 l0.00,-3.30Z%22/%3E%3Crect x=%2213%22 y=%2213%22 width=%22222%22 height=%22164%22 fill=%22none%22 stroke=%22%23721319%22 stroke-width=%221.8%22/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 4px 4px rgba(35,15,7,.28));transition:transform .35s}.sp:hover{transform:translateY(-5px) rotate(-1deg)}.sp img{height:auto}
+@media (max-width:760px){.sps{gap:9px}.sp{width:calc((100% - 18px)/3)}}
+@media (max-width:600px){.abyat{display:block;width:min(270px,72vw)}.abyat .bayt{display:block;margin-bottom:12px}.abyat .bayt span{display:block;justify-self:stretch;width:auto}.abyat svg{display:none}}
+
+/* ===== 23 Dec 2026: final PDF (10 tapes, Marketing Plan, Sponsorship Program) ===== */
+.toc3 li:last-child{grid-column:auto;max-width:none;justify-self:stretch}
+.hero-tag{font-family:'PPEd';font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(12px,1.25vw,17px);color:var(--burg);margin-top:10px}
+.trow .dw-tag{flex-basis:100%;width:100%;font-family:'Manrope',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(14px,1.3vw,18px);color:var(--kraft);margin:4px 0 0}
+.mk-plan .wp-body .mk-t{font-family:'PPEd';font-weight:800;font-size:clamp(20px,2.1vw,29px);line-height:1.18;color:var(--ink);padding-top:clamp(8px,1vw,14px);text-wrap:balance}
+.spt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--burg-dk);background:rgba(251,241,216,.55)}
+.spt{width:100%;min-width:760px;border-collapse:collapse;font-family:'OldStd',Georgia,serif;font-size:clamp(15px,1.2vw,17.5px);line-height:1.25;color:var(--ink)}
+.spt th,.spt td{padding:11px 12px;border-bottom:1px solid rgba(85,7,15,.25);text-align:center;vertical-align:middle}
+.spt tbody th{text-align:left;font-family:'PPEd';font-weight:800;font-size:clamp(15px,1.2vw,18px);color:var(--burg-dk);width:24%}
+.spt thead th{background:var(--burg-dk);color:var(--cream);font-family:'PPEd';font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(14px,1.2vw,17px);border-bottom:0;padding:14px 10px}
+.spt thead th:first-child{text-align:left}
+.spt thead th b{display:block;font-size:1.15em}.spt thead th span{display:block;font-size:.82em;color:var(--kraft);margin-top:3px;letter-spacing:.02em}
+.spt tbody tr:nth-child(even){background:rgba(224,160,90,.16)}.spt td.no{color:rgba(35,15,7,.45)}
+.spt tbody tr:last-child th,.spt tbody tr:last-child td{border-bottom:0}
+@media (max-width:900px){
+  .spt tbody th{position:sticky;left:0;background:#F3E2BC;z-index:1;box-shadow:2px 0 0 rgba(85,7,15,.25)}
+  .spt thead th:first-child{position:sticky;left:0;z-index:2}
+  .spt-wrap::after{content:'';display:block}
+  .mk-plan .wp-body .mk-t{padding-top:0}
+}

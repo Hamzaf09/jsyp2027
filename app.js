@@ -87,6 +87,9 @@
       onComplete: () => {
         intro.remove(); document.body.classList.remove('is-intro');
         lenis && lenis.start(); heroIn(); ScrollTrigger.refresh();
+        // opened from a play button in the PDF: start at that section, while the pattern still covers the screen
+        const at = /^#[a-z]+$/.test(location.hash) && $(location.hash);
+        if (at) { if (lenis) lenis.scrollTo(at, { immediate: true, force: true }); else at.scrollIntoView(); ScrollTrigger.update(); }
       }
     });
     if (reduce) { tl.to(intro, { opacity: 0, duration: 0.3 }); return; }
@@ -104,7 +107,7 @@
   /* ---------- hero ---------- */
   const heroProp = new SplitText('.hero-proposal', { type: 'chars' });
   const heroTitle = new SplitText('.hero-title', { type: 'words' });
-  if (!reduce) gsap.set(['.hero-band', '.hero-logos img', '.hero-logo', heroProp.chars, '.hero-orn', heroTitle.words, '.hero-img', '.hero-ar', '.scroll-cue'], { opacity: 0 });
+  if (!reduce) gsap.set(['.hero-band', '.hero-logos img', '.hero-logo', heroProp.chars, '.hero-orn', heroTitle.words, '.hero-tag', '.hero-img', '.hero-ar', '.scroll-cue'], { opacity: 0 });
   function heroIn() {
     if (reduce) return;
     gsap.timeline({ defaults: { ease } })
@@ -114,6 +117,7 @@
       .fromTo(heroProp.chars, { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 1 }, '-=1.1')
       .fromTo('.hero-orn', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.2 }, '-=.7')
       .fromTo(heroTitle.words, { y: 30, opacity: 0, filter: 'blur(6px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.08, duration: 1 }, '-=.9')
+      .fromTo('.hero-tag', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }, '-=.6')
       .fromTo('.hero-img', { clipPath: 'inset(0 0 100% 0)', opacity: 1, y: 40 }, { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 1.6, ease: 'expo.inOut' }, '-=.8')
       .fromTo('.hero-img img', { filter: 'sepia(1) brightness(1.5) contrast(.45) blur(12px)', scale: 1.08 }, { filter: 'sepia(0) brightness(1) contrast(1) blur(0px)', scale: 1, duration: 2.4, ease: 'power2.out' }, '<')
       .fromTo('.hero-ar', { opacity: 0, letterSpacing: '.4em' }, { opacity: 1, letterSpacing: '0em', duration: 1.4 }, '-=.8')
